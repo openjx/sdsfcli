@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>sdsfcli.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SDSFCLI</h1>
+<p class="date">December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#name" id="toc-name">NAME</a></li>
+<li><a href="#synopsis" id="toc-synopsis">SYNOPSIS</a></li>
+<li><a href="#description" id="toc-description">DESCRIPTION</a></li>
+<li><a href="#options" id="toc-options">OPTIONS</a>
+<ul>
+<li><a href="#supported-panels" id="toc-supported-panels">Supported
+Panels</a></li>
+</ul></li>
+<li><a href="#examples" id="toc-examples">EXAMPLES</a>
+<ul>
+<li><a href="#basic-usage" id="toc-basic-usage">Basic usage</a></li>
+<li><a href="#advanced-usage-and-one-liners"
+id="toc-advanced-usage-and-one-liners">Advanced usage and
+one-liners</a></li>
+</ul></li>
+<li><a href="#exit-status" id="toc-exit-status">EXIT STATUS</a></li>
+<li><a href="#author" id="toc-author">AUTHOR</a></li>
+<li><a href="#bugs" id="toc-bugs">BUGS</a></li>
+<li><a href="#copyright" id="toc-copyright">COPYRIGHT</a></li>
+<li><a href="#see-also" id="toc-see-also">SEE ALSO</a></li>
+</ul>
+</nav>
+<!--
+Man page source (devdoc template). Build with:
+
+    devdoc.py THIS_FILE.md            edit, check, then write the pages
+    devdoc.py -n -f THIS_FILE.md      write without the editor or prompt
+
+Fill in every placeholder and delete sections that don't apply. The
+section order below is the usual one (closing as GNU coreutils pages do:
+AUTHOR, BUGS, COPYRIGHT, SEE ALSO): readers expect man pages to follow
+this shape, so don't reorder sections without a real reason.
+
+Reminders (see guide/MARKDOWN_DOCS_GUIDE.md for why):
+  - No pipe tables anywhere in this file: use bullet/definition lists.
+  - No GitHub-only [!NOTE]-style callouts: plain prose or blockquotes.
+  - Don't skip heading levels.
+  - HTML comments like this one are left out of the man page.
+-->
+<h1 id="name">NAME</h1>
+<p>sdsfcli - interface utility to query the z/OS System Display and
+Search Facility (SDSF).</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<p><strong>sdsfcli</strong> <strong>-p</strong> <em>PANEL</em>
+[<strong>-k</strong> <em>KEYWORD</em>] [<strong>-u</strong>
+<em>USERID</em>] [<strong>-i</strong> <em>wide</em>|<em>tall</em>]
+[<strong>-c</strong>] [<strong>-v</strong>] [<strong>-x</strong>]</p>
+<p><strong>sdsfcli</strong> <strong>-l</strong> [<strong>-v</strong>]
+[<strong>-x</strong>]</p>
+<p><strong>sdsfcli</strong> <strong>-r</strong> <strong>-j</strong>
+<em>JOBNAME</em> [<strong>-o</strong> <em>DATASET</em>]
+[<strong>-u</strong> <em>USERID</em>] [<strong>-v</strong>]
+[<strong>-x</strong>]</p>
+<p><strong>sdsfcli</strong> <strong>-m</strong> <strong>-j</strong>
+<em>JOBNAME</em> [<strong>-u</strong> <em>USERID</em>]
+[<strong>-c</strong>] [<strong>-v</strong>] [<strong>-x</strong>]</p>
+<p><strong>sdsfcli</strong> <strong>-z</strong></p>
+<p><strong>sdsfcli</strong> <strong>-h</strong></p>
+<!--
+Synopsis conventions:
+  **bold**       literal text the user types exactly
+  *italic*       a placeholder the user replaces with a real value
+  [brackets]     optional
+  no brackets    required
+  ...            repeatable
+-->
+<h1 id="description">DESCRIPTION</h1>
+<p><strong>sdsfcli</strong> is a command-line tool for performing
+read-only operations to interact with data hosted by the z/OS System
+Display and Search Facility (SDSF). This utility provides an interface
+to most supported SDSF panels and can query SDSF panel data, retrieve
+job return codes, read job output, and format SDSF output into a common
+parsing structure.</p>
+<ul>
+<li><strong>Query the contents of an SDSF panel</strong> (DA, ST, SYM,
+SYS, RAC, APF, LNK, and many others) either from TSO, ISPF, in a UNIX
+shell (OMVS), or over an SSH connection (where the SDSF panel interface
+itself might not be accessible).</li>
+<li><strong>Retrieve the condition code (CC) of a specified job</strong>
+for scripted pass/fail checks after submitting batch jobs.</li>
+<li><strong>Filter panel data down by SDSF column name or value
+fields</strong> rather than retrieving everything. Especially useful in
+TSO/E environment where utilities such as <strong>grep</strong>(1) and
+<strong>awk</strong>(1) are not available for advanced filtering or
+parsing.</li>
+<li><strong>Display SDSF panel data in CSV format</strong>, either for
+programmatic parsing, converting into other data exchange formats (e.g.
+JSON, YAML, XML, etc), or just building interesting spreadsheets based
+on panel data. Additionally, a <strong>jq</strong>(1) script is included
+to then convert the CSV output to JSON for consumption by downstream
+automation, dashboards, or other APIs.</li>
+<li><strong>Perform any of the above against another user's jobs or
+data</strong> (subject to your own RACF/security-product authority) for
+automation that needs to inspect jobs it doesn't own, or all jobs on the
+system.</li>
+</ul>
+<h1 id="options">OPTIONS</h1>
+<p><strong>sdsfcli</strong> takes one operation-selecting flag per
+invocation - <strong>-p</strong> (query a panel), <strong>-l</strong>
+(list recognized panels), <strong>-r</strong> (read a job's output),
+<strong>-m</strong> (get a job's return code), <strong>-z</strong>
+(print version), or <strong>-h</strong> (show help) - plus whichever of
+the remaining options apply to that specific operation. If more than one
+operation flag is given, <strong>-h</strong>/<strong>--help</strong>
+always wins, followed by <strong>-z</strong>, then <strong>-r</strong>,
+then <strong>-l</strong>, then <strong>-m</strong>, then
+<strong>-p</strong>. If none of them are given at all,
+<strong>sdsfcli</strong> exits with an error rather than falling back to
+any default behavior.</p>
+<p>Output goes to standard output as human-readable text by default. Add
+<strong>-c</strong>/<strong>--csv</strong> (supported for panel queries
+and <strong>-m</strong>/<strong>--maxrc</strong>) for CSV output format.
+See <strong>sdsfcli-json</strong>(1) to get JSON instead of CSV.</p>
+<ul>
+<li>Due to the method used to parse arguments in a format that is
+acceptable by both TSO/E on MVS and UNIX, the arguments must take their
+values separated by a '=' character, spaces can <em>not</em> be used as
+delimiters between option flags and their values. This is to keep
+portability and usability between the TSO/E environment and the UNIX
+environment.</li>
+</ul>
+<dl>
+<dt><strong>-p</strong> <em>PANEL</em>,
+<strong>--panel</strong>=<em>PANEL</em></dt>
+<dd>
+Query the named SDSF panel (e.g. <code>ST</code>, <code>DA</code>,
+<code>SYM</code>, <code>SYS</code>, <code>RAC</code>, <code>APF</code>,
+<code>LNK</code>, and many others - run <strong>sdsfcli -l</strong> for
+the full list this build recognizes). Invalid panel names are rejected
+before any SDSF call is made.
+</dd>
+<dt><strong>-l</strong>, <strong>--list</strong></dt>
+<dd>
+List every SDSF panel name <strong>sdsfcli</strong> recognizes, then
+exit. Takes no other operation-specific arguments.
+</dd>
+<dt><strong>-r</strong>, <strong>--read</strong></dt>
+<dd>
+Read a job's output from the JES output queue (the SDSF <code>ST</code>
+panel equivalent of selecting a job and viewing its spool output).
+Requires <strong>-j</strong>/<strong>--jobname</strong>.
+</dd>
+<dt><strong>-m</strong>, <strong>--maxrc</strong></dt>
+<dd>
+Retrieve just the condition code (CC) of a completed batch job, for
+scripted pass/fail checks. Requires
+<strong>-j</strong>/<strong>--jobname</strong>.
+</dd>
+<dt><strong>-z</strong>, <strong>--version</strong></dt>
+<dd>
+Print the version number and exit.
+</dd>
+<dt><strong>-h</strong>, <strong>--help</strong></dt>
+<dd>
+Show a usage summary and exit. Always takes priority over every other
+flag - safe to combine with anything.
+</dd>
+<dt><strong>-k</strong> <em>KEYWORD</em>,
+<strong>--keyword</strong>=<em>KEYWORD</em></dt>
+<dd>
+Filter panel results to rows matching <em>KEYWORD</em> (e.g.
+<code>KEYWORD=JNAME</code> to pull just job names from the
+<code>ST</code> panel) instead of returning every row. Applies to
+<strong>-p</strong>/<strong>--panel</strong> queries.
+</dd>
+<dt><strong>-j</strong> <em>JOBNAME</em>,
+<strong>--jobname</strong>=<em>JOBNAME</em></dt>
+<dd>
+JES job name or job ID to act on. Required by
+<strong>-r</strong>/<strong>--read</strong> and
+<strong>-m</strong>/<strong>--maxrc</strong>; has no effect otherwise.
+</dd>
+<dt><strong>-o</strong> <em>DATASET</em>,
+<strong>--output</strong>=<em>DATASET</em></dt>
+<dd>
+With <strong>-r</strong>/<strong>--read</strong>, write the job's output
+to <em>DATASET</em> (a sequential dataset or PDS member) instead of
+standard output.
+</dd>
+<dt><strong>-u</strong> <em>USERID</em>,
+<strong>--userid</strong>=<em>USERID</em></dt>
+<dd>
+Perform the operation against another user's jobs/data instead of your
+own, subject to your own RACF/security-product authority. Use * to
+specify ownership for all users (show all), as would be done in SDSF
+itself at the command line. Applies to <strong>-p</strong>,
+<strong>-r</strong>, and <strong>-m</strong>.
+</dd>
+<dt><strong>-i</strong> <em>wide</em>|<em>tall</em>,
+<strong>--view</strong>=<em>wide</em>|<em>tall</em></dt>
+<dd>
+Display mode for <strong>-p</strong>/<strong>--panel</strong> queries:
+<em>wide</em> (condensed, default) or <em>tall</em> (expanded).
+<code>condensed</code>/<code>expanded</code> are accepted as aliases for
+<code>wide</code>/<code>tall</code> respectively; unrecognized values
+fall back to <em>wide</em> with a warning.
+</dd>
+<dt><strong>-c</strong>, <strong>--csv</strong></dt>
+<dd>
+Render output as CSV instead of human-readable text. Applies to
+<strong>-p</strong>/<strong>--panel</strong> and
+<strong>-m</strong>/<strong>--maxrc</strong>.
+</dd>
+<dt><strong>-v</strong>, <strong>--verbose</strong></dt>
+<dd>
+Print normal operational messages (what the tool is doing, one line per
+meaningful step) in addition to the requested output.
+</dd>
+<dt><strong>-x</strong>, <strong>--debug</strong></dt>
+<dd>
+Implies <strong>-v</strong>/<strong>--verbose</strong> and adds detailed
+internal state (parsed argument values, intermediate variables, SDSF
+return codes) useful for troubleshooting. Not needed for normal use.
+</dd>
+</dl>
+<h2 id="supported-panels">Supported Panels</h2>
+<p>This SDSF panel list was referenced directly from z/OS version 3.1,
+future updates and current version may change these options. Generally,
+these panels (sub panels) do not change so significantly other than the
+occasional new panel additions or new features/data being added.</p>
+<pre><code>NAME     Description              Group    Status
+DA       Active users             Jobs
+I        Input queue              Jobs
+O        Output queue             Output
+H        Held output queue        Output
+ST       Status of jobs           Jobs
+J0       Job zero                 JES
+JG       Job groups               JES
+SYM      System symbols           System
+SR       System requests          Log
+MAS      Members in the MAS       JES
+JC       Job classes              JES
+SE       Scheduling environments  WLM
+RES      WLM resources            WLM
+ENC      Enclaves                 WLM
+PS       Processes                OMVS
+SYS      System information       System
+ENQ      Enqueues                 System
+ENQC     Enqueue contention       System
+ENQD     Enqueued data sets       Sysplex
+DYNX     Dynamic exits            System
+AS       Address space memory     Jobs
+INIT     Initiators               JES
+PR       Printers                 JES
+PUN      Punches                  JES
+RDR      Readers                  JES
+LINE     Lines                    Network
+NODE     Nodes                    Network
+SO       Spool offload            JES
+SP       Spool volumes            JES
+NS       Network servers          Network
+NC       Network connections      Network
+RM       Resource monitor         JES
+CK       Health checker           System
+LNK      Link list data sets      System
+LPA      Link pack data sets      System
+APF      APF data sets            System
+PAG      Page data sets           System
+PARM     Parmlib data sets        System
+PROC     Proclib data sets        JES
+SSI      Subsystem information    System
+CFC      CF connections           Sysplex
+CFS      CF structures            Sysplex
+VMAP     Virtual storage map      Memory
+SMSG     SMS storage groups       Devices
+SMSV     SMS volumes              Devices
+FS       File systems             OMVS
+CSR      Common storage remaining Memory
+GT       Generic tracker          System
+NA       Network activity         Network
+DEV      Device activity          Devices
+EMCS     Extended consoles        Sysplex
+BPXO     OMVS options             OMVS
+LPD      Link pack directory      Program
+XCFM     XCF groups and members   Sysplex
+WLM      WLM policy data          WLM
+SRVC     Service classes          WLM
+REPC     WLM report classes       WLM
+RGRP     WLM resource groups      WLM
+WKLD     WLM workloads            WLM
+RMA      Resource monitor alerts  JES
+JES      Job entry subsystems     JES
+JRI      JES resource information JES
+JRJ      JES resource by job      JES
+LLS      Link list sets           System
+MEM      Memory contents          Memory
+CFD      Couple data sets         Sysplex
+SVC      SVC routines             Program
+SYSP     System parameters        System
+CS       Common storage subpools  Memory
+PC       PC routines              Program
+AD       Address space diagnostic Jobs
+MFM      Module fetch statistics  Program
+MFD      Module fetch data sets   Program
+MFJ      Module fetch jobnames    Program
+RAC      RACF classes             Security
+RACP     RACF profiles            Security
+RACU     RACF users               Security
+RACG     RACF groups              Security
+RACO     RACF options             Security
+PROD     Product enablement       Program
+LPAR     Logical partitions       System
+PLEX     Sysplex information      Sysplex
+CF       Coupling facilities      Sysplex
+CFSA     CF structure activity    Sysplex
+XCFA     XCF application servers  Sysplex
+XCFP     XCF signaling paths      Sysplex
+UCB      Unit control blocks      Devices
+EDT      Eligible device table    Devices
+PPT      Program properties       Program
+JRG      JES resource groups      JES
+JRJC     JES class resource limit JES
+SMFO     SMF options              System
+SMFD     SMF data sets            System
+SMFS     SMF subsystems           System
+DASH     Dashboard                System
+ELOG     Event log                System
+ULOG     User session log         Log</code></pre>
+<h1 id="examples">EXAMPLES</h1>
+<h2 id="basic-usage">Basic usage</h2>
+<p>Show the help menu</p>
+<pre><code>$ sdsfcli --help</code></pre>
+<p>Show jobs for the current user with verbose output</p>
+<pre><code>$ sdsfcli -p=ST --verbose</code></pre>
+<p>Show authorized program facility information in CSV format</p>
+<pre><code>$ sdsfcli -p=APF --csv</code></pre>
+<p>Get the condition code for the specified job</p>
+<pre><code>$ sdsfcli --maxrc --jobname=TESTJOB</code></pre>
+<p>Show system information matching keyword PARMLIB in CSV format</p>
+<pre><code>$ sdsfcli -p=SYS -k=PARMLIB --csv</code></pre>
+<h2 id="advanced-usage-and-one-liners">Advanced usage and
+one-liners</h2>
+<p>Show all names of jobs in enqueue contention sorted in reverse</p>
+<pre><code>$ sdsfcli -p=ENQC -k=JOBNAME | sort -r</code></pre>
+<p>Show system catalog and IODEF information</p>
+<pre><code>$ sdsfcli -p=SYS -i=tall | grep -Ei &#39;.*CAT|IOD.*&#39;</code></pre>
+<p>Write all z/OSMF started task information to a spreadsheet</p>
+<pre><code>$ sdsfcli -p=DA -u=&#39;*&#39; -c | grep &quot;IZU&quot; | tee spreadsheet.csv</code></pre>
+<p>Show active JES installation information</p>
+<pre><code>$ sdsfcli -p=SYS --view=tall -c | grep &#39;JES&#39;</code></pre>
+<p>Show WLM policies set by user IBMUSER</p>
+<pre><code>$ sdsfcli -p=WLM -c | grep -i IBMUSER | awk -F&#39;,&#39; &#39;{ print $1, $2 }&#39;</code></pre>
+<p>Show active initiators only</p>
+<pre><code>$ sdsfcli -p=INIT -c | grep -Ei &#39;[^IN]ACTIVE&#39; | awk -F&#39;,&#39; &#39;{ print $1, $2 }&#39;&quot;</code></pre>
+<h1 id="exit-status">EXIT STATUS</h1>
+<dl>
+<dt><strong>0</strong></dt>
+<dd>
+Success.
+</dd>
+<dt><strong>8</strong></dt>
+<dd>
+General error - an SDSF call failed, a required option for the selected
+operation was missing (e.g. <strong>-r</strong> without
+<strong>-j</strong>), or no operation-selecting flag was given at all.
+</dd>
+<dt><strong>12</strong></dt>
+<dd>
+Invalid input - a supplied argument failed validation (an unrecognized
+panel name, an invalid user ID, a keyword/output value over the internal
+length limit).
+</dd>
+</dl>
+<h1 id="author">AUTHOR</h1>
+<p>JX - dev@jamfoss.com, <a href="https://github.com/openjx"
+class="uri">https://github.com/openjx</a></p>
+<h1 id="bugs">BUGS</h1>
+<p>Please report all bugs, issues and other findings in the 'issues' tab
+of the project repository, hosted on GitHub: <a
+href="https://github.com/jamfoss/sdsfcli/issues"
+class="uri">https://github.com/jamfoss/sdsfcli/issues</a>.</p>
+<h1 id="copyright">COPYRIGHT</h1>
+<p>Copyright 2026 jamfoss.com. For all license information, see file
+'LICENSE' included in the source code repository for more information,
+located here: <a href="https://github.com/openjx/sdsfcli/LICENSE"
+class="uri">https://github.com/openjx/sdsfcli/LICENSE</a>.</p>
+<p><strong>sdsfcli is not an officially supported IBM product and is not
+affiliated with, endorsed by, or supported by IBM</strong>. SDSF, z/OS,
+TSO/E, and ISPF are proprietary products of IBM Corporation.</p>
+<h1 id="see-also">SEE ALSO</h1>
+<p><strong>grep</strong>(1), <strong>awk</strong>(1),
+<strong>jq</strong>(1), <strong>ssh</strong>(1),
+<strong>csv2json.jq</strong>(1), <strong>sdsfcli-json</strong>(1)</p>
+<dl>
+<dt><strong>IBM z/OS SDSF Documentation</strong></dt>
+<dd>
+https://www.ibm.com/docs/en/zos/3.1.0?topic=sdsf
+</dd>
+<dt><strong>IBM z/OS Documentation - Using SDSF with the REXX
+programming language</strong></dt>
+<dd>
+https://www.ibm.com/docs/en/zos/3.1.0?topic=guide-using-sdsf-rexx-programming-language
+</dd>
+</dl>
+<p>Full codebase and documentation are available in the source code
+repository <a href="https://github.com/openjx/sdsfcli"
+class="uri">https://github.com/openjx/sdsfcli</a></p>
+</body>
+</html>

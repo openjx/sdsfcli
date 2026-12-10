@@ -1,0 +1,29 @@
+# Default to EBCDIC unless otherwise specified
+*                zos-working-tree-encoding=ibm-1047 git-encoding=utf-8
+*.txt            zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.sh             zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.md             zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.py             zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.rexx           zos-working-tree-encoding=ibm-1047 git-encoding=iso8859-1
+*.rex            zos-working-tree-encoding=ibm-1047 git-encoding=iso8859-1
+*.jcl            zos-working-tree-encoding=ibm-1047 git-encoding=iso8859-1
+*.cbl            zos-working-tree-encoding=ibm-1047 git-encoding=iso8859-1
+*.xml            zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.yaml           zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.yml            zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.json           zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
+*.swp            binary binary
+*.pdf            binary binary
+#*.pdx            binary binary
+*.idx            binary binary
+*.png            binary binary
+*.jpeg           binary binary
+*.jpg            binary binary
+*.JPG            binary binary
+*.PNG            binary binary
+*.JPEG           binary binary
+# The git attributes and ignore files MUST be ASCII
+*.gitattributes  zos-working-tree-encoding=iso8859-1 git-encoding=iso8859-1
+*.gitignore      zos-working-tree-encoding=iso8859-1 git-encoding=iso8859-1
+
+# Repo-specific encodings

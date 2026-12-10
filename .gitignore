@@ -1,0 +1,10 @@
+.ignore/
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
+
+# Generated documentation output (build-docs.sh regenerates these)
+docs/man/
+docs/html/
