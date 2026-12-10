@@ -343,10 +343,8 @@ Copyright 2026 jamfoss.com. For all license information, see file 'LICENSE' incl
 
 **grep**(1), **awk**(1), **jq**(1), **ssh**(1), **csv2json.jq**(1), **sdsfcli-json**(1)
 
-**IBM z/OS SDSF Documentation**
-: https://www.ibm.com/docs/en/zos/3.1.0?topic=sdsf
+**IBM z/OS SDSF Documentation** <https://www.ibm.com/docs/en/zos/3.1.0?topic=sdsf>
 
-**IBM z/OS Documentation - Using SDSF with the REXX programming language**
-: https://www.ibm.com/docs/en/zos/3.1.0?topic=guide-using-sdsf-rexx-programming-language
+**IBM z/OS Documentation - Using SDSF with the REXX programming language** <https://www.ibm.com/docs/en/zos/3.1.0?topic=guide-using-sdsf-rexx-programming-language>
 
 Full codebase and documentation are available in the source code repository <https://github.com/openjx/sdsfcli>
