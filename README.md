@@ -2,6 +2,7 @@
 
 A command-line interface utility to query the z/OS System Display and Search Facility (SDSF).
 
+
 ![Live Demo](examples/demo.gif)
 
 ---
