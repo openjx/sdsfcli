@@ -99,7 +99,7 @@ Although many modern tools now exist to perform many of the same types of operat
 
 - **`sdsfcli.rexx`** — the CLI utility. A single, fully self-contained file (no other files required at runtime) that you can drop onto a z/OS system and run directly from either TSO or USS.
 - **`lib/libsdsf.rexx`** — the same underlying SDSF wrapper functions provided as a standalone library, for other REXX programs to build on or modify as necessary. This is a documented, independently-reusable copy of the core functions embedded in `sdsfcli.rexx`, *not* a runtime dependency of it.
-- **`lib/libzostd.rexx`** — a vendored copy of [libzostd](../rexx-libzostd), a required foundation library that is a statically-included dependency.
+- **`lib/libzostd.rexx`** — a vendored copy of [libzostd](https://github.com/openjx/libzostd), a required foundation library that is a statically-included dependency.
 - **`install.sh`** — POSIX `sh` installer for USS. Sets up `sdsfcli` and `sdsfcli-json` (see [CSV to JSON](#csv-to-json)) as runnable commands straight from this repository — no files copied elsewhere on the mainframe.
 - **`bin/`** — created by `install.sh`; contains *only* symlinks (`sdsfcli`, `sdsfcli-json`) so it's the public, PATH-facing interface.
 - **`scripts/`** — the real implementation behind `sdsfcli-json` (`sdsfcli-json.sh` and its `csv2json.jq` filter) plus other helper scripts. `csv2json.jq` deliberately has no `bin/` symlink of its own — it's a `jq` filter file, not a standalone executable.
@@ -113,7 +113,7 @@ Although many modern tools now exist to perform many of the same types of operat
 
 **To run `sdsfcli.rexx`:** The only required piece is to have a REXX interpreter installed on the mainframe/MVS system, no other external files or software are needed. It is fully self-contained and all necessary code and libraries are statically-included.
 
-**To add `libsdsf.rexx` into an existing REXX program:** Copy and paste the contents of `lib/libzostd.rexx` (first) and `lib/libsdsf.rexx` at the bottom of your existing code (exactly as-is). For example:
+**To add `libsdsf.rexx` into an existing REXX program:** Copy and paste the contents of [libzostd](lib/libzostd.rexx) (first) and [libsdsf](lib/libsdsf.rexx) at the bottom of your existing code (exactly as-is). For example:
 
 ```rexx
 /* Begin Libraries */
@@ -129,21 +129,21 @@ Although many modern tools now exist to perform many of the same types of operat
 
 ## Development Information
 
-This tool was built using a simple, statically-linked REXX foundation library named [libzostd](../rexx-libzostd) which provides interoperable functions that are able to execute in different environments, such as TSO/E, ISPF, and OMVS (UNIX). The multi-operational design structure comes from a usability requirement specifically for being able to integrate this program or library into modern automation tools and pipelines such as Ansible for Z or bash shell scripts, but also execute naturally from the ISPF environment via TSO/E (as a SYSEXEC). See the tip below for more information about this library.
+This tool was built using a simple, statically-linked REXX foundation library named [libzostd](https://github.com/openjx/libzostd) which provides interoperable functions that are able to execute in different environments, such as TSO/E, ISPF, and OMVS (UNIX). The multi-operational design structure comes from a usability requirement specifically for being able to integrate this program or library into modern automation tools and pipelines such as Ansible for Z or bash shell scripts, but also execute naturally from the ISPF environment via TSO/E (as a SYSEXEC). See the tip below for more information about this library.
 
 Additionally, because this utility is built in moderately-to-highly compatible MVS REXX, it can run in potentially restrictive environments easily.
 
 > [!TIP]
-> If you would like to build your own REXX tools and libraries using these interoperability features and structure, you should instead seek the library that comes attached to this project [libsdsf.rexx](lib/libsdsf.rexx) and the adjacent REXX library project: [libzostd](../rexx-libzostd) - a simple, beginner-friendly REXX library for developing multi-environment, portable, and modern z/OS programs. Find more information about this supporting library in the [See Also](#see-also) section below.
+> If you would like to build your own REXX tools and libraries using these interoperability features and structure, you should instead seek the library that comes attached to this project [libsdsf.rexx](lib/libsdsf.rexx) and the adjacent REXX library project: [libzostd](https://github.com/openjx/libzostd) - a simple, beginner-friendly REXX library for developing multi-environment, portable, and modern z/OS programs. Find more information about this supporting library in the [See Also](#see-also) section below.
 
 ### Static Inclusion
 
 REXX for MVS (as far as I'm aware) has no import or include mechanism. Libraries in this ecosystem are distributed as source and **statically included** — the library source is copied directly into the consuming REXX file. This means:
 
 - `sdsfcli.rexx` is the "built" artifact: a single file containing the main program and all its dependencies pasted in below the main entry point.
-- `lib/libsdsf.rexx` and `lib/libzostd.rexx` are the **source components** — the authoritative copies to read, modify, and copy from. They stay clean and readable; `sdsfcli.rexx` is what you actually deploy.
+- [libsdsf](lib/libsdsf.rexx) and [libzostd](lib/libzostd.rexx) are the **source components** — the authoritative copies to read, modify, and copy from. They stay clean and readable; `sdsfcli.rexx` is what you actually deploy.
 
-When you need to update to a newer version of `libzostd`, replace `lib/libzostd.rexx` with the new version, then re-paste it into `sdsfcli.rexx` in place of the old copy. Essentially, overlay (via copy and paste) the new version of each library in your code, as needed.
+When you need to update to a newer version of [libzostd](https://github.com/openjx/libzostd), replace `lib/libzostd.rexx` with the new version, then re-paste it into `sdsfcli.rexx` in place of the old copy. Essentially, overlay (via copy and paste) the new version of each library in your code, as needed.
 
 ---
 
@@ -208,9 +208,9 @@ chmod +x /path/to/somewhere/on/your/PATH/sdsfcli
 #### Setting up the library
 `lib/libsdsf.rexx` — for use in your own programs
 
-- Paste `lib/libzostd.rexx` followed by `lib/libsdsf.rexx` into your own program, below your main entry point, in that order — see [Requirements](#requirements) above for the exact inclusion pattern.
+- Paste [libzostd](lib/libzostd.rexx) followed by [libsdsf](lib/libsdsf.rexx) into your own program, below your main entry point, in that order — see [Requirements](#requirements) above for the exact inclusion pattern.
 
-- If you are adding `libsdsf` to an existing program that already uses `libzostd`, paste only `lib/libsdsf.rexx` after the existing `libzostd` block.
+- If you are adding [libsdsf](lib/libsdsf.rexx) to an existing program that _already uses_ [libzostd](lib/libzostd.rexx), only paste the contents of `lib/libsdsf.rexx` after the existing `libzostd.rexx` block.
 
 ---
 
@@ -236,7 +236,7 @@ TSO SDSFCLI PANEL=ST
 ```
 
 #### Show panel output in tabular format
-```sh
+```rexx
 TSO SDSFCLI P=LINE VIEW=TALL
 ```
 
@@ -287,7 +287,7 @@ sdsfcli -p=LINE --view=tall
 ```
 
 #### Show panel output in CSV format
-```rexx
+```sh
 sdsfcli -p=SYM -c
 ```
 
@@ -308,7 +308,7 @@ sdsfcli -p=ST -u='*'
 
 ### CSV to JSON
 
-The `--csv` option provides output that can be piped into `jq` (available via IBM's Open Enterprise Foundation for z/OS, as of z/OS v3.1) to produce JSON suitable for Ansible `register` variables, REST APIs, or dashboards. This requires that your system is setup and configured with IBM Open Enterprise Foundation for z/OS (FOZ) and that `jq` is in your environment's `$PATH` before anything.
+The `--csv` option provides output that can be piped into `jq` to produce JSON suitable for Ansible `register` variables, REST APIs, or dashboards. This requires that your system is setup and configured with [IBM Open Enterprise Foundation for z/OS (FOZ)](https://www.ibm.com/products/open-enterprise-foundation-zos) and that `jq` is in your environment's `$PATH` before anything.
 
 > [!TIP]
 > `sdsfcli-json.sh` wraps this capability into a single script — it runs `sdsfcli` in CSV mode and pipes the result through `csv2json.jq` (a standard `jq` script), to avoid having to manually pipe commands. `install.sh` puts this on your PATH as `sdsfcli-json`.
@@ -325,7 +325,9 @@ scripts/sdsfcli-json.sh ST
 
 Alternatively, if the script either:
 1. has issues;
-**Or**
+
+  - **Or**
+
 2. you can't or don't want to execute it;
 
 You can always run the following command chain to emulate the same operation  and produce the same results that the script would otherwise perform, manually:
@@ -435,7 +437,7 @@ sdsfcli -p=SYS --view=tall -c | grep 'JES'
 ```sh
 sdsfcli -p=NODE --view=tall -k=NUMBER
 ```
-```sh
+```rexx
 TSO SDSFCLI P=NODE VIEW=tall K=NODENAME
 ```
 
