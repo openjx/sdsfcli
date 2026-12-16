@@ -1077,7 +1077,7 @@ argparse_showhelp:
   say ''
 
   do i = 1 to PROGRAM_LOGO.0
-    say PROGRAM_NAME.i
+    say PROGRAM_LOGO.i
   end
   say ''
 
