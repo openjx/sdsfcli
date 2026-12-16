@@ -14,6 +14,7 @@
 *.json           zos-working-tree-encoding=iso8859-1 git-encoding=utf-8
 *.swp            binary binary
 *.pdf            binary binary
+*.gif            binary binary
 #*.pdx            binary binary
 *.idx            binary binary
 *.png            binary binary
